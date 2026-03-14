@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUMINE — Ritual de Beleza Exclusivo</title>
+  <meta name="description" content="Descubra o ritual de skincare que transforma sua pele em 21 dias. Tecnologia avançada com ativos naturais de alta performance." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── RESET & BASE ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:   #FAF6EF;
+      --cream2:  #F2EAD8;
+      --dark:    #1C1208;
+      --brown:   #3B2A14;
+      --gold:    #B8873A;
+      --gold2:   #D4A659;
+      --rose:    #C4856A;
+      --white:   #FFFDF9;
+      --muted:   #7A6149;
+      --border:  rgba(184,135,58,.22);
+
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body:    'Jost', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--brown);
+      font-family: var(--font-body);
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+    a   { text-decoration: none; color: inherit; }
+
+    /* ─── NOISE TEXTURE OVERLAY ────────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 9999; opacity: .55;
+    }
+
+    /* ─── HEADER / NAV ──────────────────────────────────────────────── */
+    header {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem 5vw;
+      transition: background .4s, backdrop-filter .4s;
+    }
+    header.scrolled {
+      background: rgba(250,246,239,.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+      letter-spacing: .18em;
+      color: var(--dark);
+    }
+    .logo span { color: var(--gold); }
+
+    nav { display: flex; gap: 2rem; align-items: center; }
+    nav a {
+      font-size: .78rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--brown);
+      transition: color .25s;
+    }
+    nav a:hover { color: var(--gold); }
+
+    .nav-cta {
+      background: var(--dark);
+      color: var(--cream) !important;
+      padding: .55rem 1.4rem;
+      border-radius: 2px;
+      font-weight: 500;
+      letter-spacing: .1em;
+      transition: background .25s !important;
+    }
+    .nav-cta:hover { background: var(--gold) !important; }
+
+    /* Hamburger */
+    .burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .burger span { display: block; width: 24px; height: 1.5px; background: var(--dark); transition: .3s; }
+
+    /* ─── HERO ──────────────────────────────────────────────────────── */
+    #hero {
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: stretch;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 8rem 6vw 5rem 8vw;
+      position: relative; z-index: 2;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: .7rem;
+      font-size: .7rem; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.8rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block; width: 2.5rem; height: 1px; background: var(--gold);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 5.5vw, 5.2rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--dark);
+      margin-bottom: 1.8rem;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: clamp(.9rem, 1.3vw, 1rem);
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 42ch;
+      margin-bottom: 2.8rem;
+    }
+
+    .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: .6rem;
+      background: var(--dark);
+      color: var(--cream);
+      padding: .9rem 2rem;
+      font-family: var(--font-body);
+      font-size: .82rem;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      border: none; cursor: pointer;
+      border-radius: 2px;
+      transition: background .3s, transform .2s;
+      text-decoration: none;
+    }
+    .btn-primary:hover { background: var(--gold); transform: translateY(-2px); }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: .6rem;
+      background: transparent;
+      color: var(--brown);
+      padding: .9rem 2rem;
+      font-family: var(--font-body);
+      font-size: .82rem;
+      font-weight: 400;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      cursor: pointer; border-radius: 2px;
+      transition: border-color .3s, color .3s, transform .2s;
+      text-decoration: none;
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+    .hero-badges {
+      display: flex; gap: 2rem; margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .badge-item { text-align: left; }
+    .badge-num {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 500;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .badge-label {
+      font-size: .7rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: .2rem;
+    }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+      background: var(--cream2);
+    }
+    .hero-right img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transform: scale(1.04);
+      transition: transform 8s ease;
+    }
+    .hero-right:hover img { transform: scale(1.0); }
+
+    .hero-right::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(28,18,8,.08) 0%, transparent 60%);
+    }
+
+    .floating-tag {
+      position: absolute; bottom: 2.5rem; left: 2.5rem; z-index: 3;
+      background: var(--white);
+      padding: 1rem 1.4rem;
+      border-left: 3px solid var(--gold);
+      max-width: 220px;
+    }
+    .floating-tag p {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--dark);
+      line-height: 1.4;
+    }
+    .floating-tag span {
+      font-family: var(--font-body);
+      font-size: .68rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block; margin-top: .4rem;
+    }
+
+    /* ─── MARQUEE ───────────────────────────────────────────────────── */
+    .marquee-wrap {
+      background: var(--dark);
+      padding: .9rem 0;
+      overflow: hidden;
+    }
+    .marquee-track {
+      display: flex; gap: 3rem;
+      animation: scroll 22s linear infinite;
+      white-space: nowrap;
+    }
+    .marquee-track span {
+      font-size: .72rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--cream2);
+      flex-shrink: 0;
+    }
+    .marquee-track .dot { color: var(--gold); }
+    @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ─── SECTION WRAPPER ───────────────────────────────────────────── */
+    .section { padding: 7rem 8vw; }
+    .section-sm { padding: 4rem 8vw; }
+
+    .section-label {
+      display: inline-flex; align-items: center; gap: .7rem;
+      font-size: .68rem; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.2rem;
+    }
+    .section-label::before {
+      content: ''; display: block; width: 2rem; height: 1px; background: var(--gold);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--dark);
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+
+    /* ─── ABOUT ─────────────────────────────────────────────────────── */
+    #about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-img-wrap img {
+      border-radius: 2px;
+      height: 560px;
+      width: 100%;
+      object-fit: cover;
+    }
+    .about-img-badge {
+      position: absolute;
+      top: -1.5rem; right: -1.5rem;
+      background: var(--gold);
+      color: var(--white);
+      width: 110px; height: 110px;
+      border-radius: 50%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      animation: rotateSlow 12s linear infinite;
+    }
+    .about-img-badge strong {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 500;
+      line-height: 1;
+    }
+    .about-img-badge small {
+      font-size: .55rem; letter-spacing: .12em; text-transform: uppercase; opacity: .9;
+    }
+
+    @keyframes rotateSlow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .about-text .section-title { margin-bottom: 1.5rem; }
+    .about-text p {
+      font-size: .95rem; line-height: 1.9; color: var(--muted); margin-bottom: 1.2rem;
+    }
+
+    .about-list { margin: 2rem 0; list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+    .about-list li {
+      display: flex; align-items: flex-start; gap: 1rem;
+      font-size: .88rem; line-height: 1.6; color: var(--brown);
+    }
+    .about-list li::before {
+      content: '✦';
+      color: var(--gold);
+      font-size: .7rem;
+      margin-top: .2rem;
+      flex-shrink: 0;
+    }
+
+    /* ─── PRODUCTS ──────────────────────────────────────────────────── */
+    #products { background: var(--dark); }
+    #products .section-label { color: var(--gold2); }
+    #products .section-label::before { background: var(--gold2); }
+    #products .section-title { color: var(--cream); }
+
+    .products-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 3.5rem; gap: 2rem; flex-wrap: wrap;
+    }
+    .products-header p {
+      font-size: .9rem; line-height: 1.8; color: rgba(250,246,239,.55);
+      max-width: 40ch;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .product-card {
+      background: rgba(255,253,249,.04);
+      border: 1px solid rgba(184,135,58,.18);
+      border-radius: 2px;
+      overflow: hidden;
+      transition: transform .35s, border-color .35s;
+      cursor: pointer;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold);
+    }
+
+    .product-card-img {
+      position: relative;
+      height: 300px;
+      overflow: hidden;
+      background: var(--cream2);
+    }
+    .product-card-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .6s ease;
+    }
+    .product-card:hover .product-card-img img { transform: scale(1.06); }
+
+    .product-badge {
+      position: absolute; top: 1rem; left: 1rem;
+      background: var(--gold);
+      color: var(--dark);
+      font-size: .62rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .25rem .7rem;
+      border-radius: 1px;
+    }
+
+    .product-card-body { padding: 1.6rem; }
+    .product-name {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: .4rem;
+    }
+    .product-desc {
+      font-size: .8rem; line-height: 1.7;
+      color: rgba(250,246,239,.5);
+      margin-bottom: 1.2rem;
+    }
+    .product-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(184,135,58,.15);
+    }
+    .product-price {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: var(--gold2);
+    }
+    .product-price small {
+      font-size: .65rem;
+      font-family: var(--font-body);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      opacity: .6;
+      display: block;
+      margin-bottom: .1rem;
+    }
+
+    .btn-card {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-size: .72rem; letter-spacing: .1em; text-transform: uppercase;
+      font-weight: 500;
+      color: var(--gold2);
+      border: 1px solid rgba(212,166,89,.4);
+      padding: .5rem 1rem;
+      border-radius: 2px;
+      transition: background .25s, color .25s;
+      text-decoration: none;
+    }
+    .btn-card:hover { background: var(--gold); color: var(--dark); border-color: var(--gold); }
+
+    /* ─── STEPS ─────────────────────────────────────────────────────── */
+    #steps { background: var(--cream2); }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2.5rem;
+      margin-top: 4rem;
+    }
+    .step-item { position: relative; }
+    .step-num {
+      font-family: var(--font-display);
+      font-size: 4.5rem;
+      font-weight: 300;
+      color: rgba(184,135,58,.18);
+      line-height: 1;
+      margin-bottom: .5rem;
+    }
+    .step-icon {
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+    }
+    .step-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--dark);
+      margin-bottom: .7rem;
+    }
+    .step-desc {
+      font-size: .83rem; line-height: 1.8; color: var(--muted);
+    }
+    .step-connector {
+      position: absolute; top: 2.5rem; right: -1.25rem;
+      width: 2.5rem; height: 1px; background: var(--border);
+    }
+    .step-item:last-child .step-connector { display: none; }
+
+    /* ─── INGREDIENTS ───────────────────────────────────────────────── */
+    #ingredients {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+    .ingr-visual {
+      position: relative;
+      min-height: 500px;
+      overflow: hidden;
+    }
+    .ingr-visual img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+    .ingr-visual::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, transparent 50%, var(--cream) 100%);
+    }
+    .ingr-content {
+      padding: 5rem 5rem 5rem 3rem;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .ingr-list {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .ingr-list li {
+      display: flex; gap: 1.2rem; align-items: flex-start;
+    }
+    .ingr-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: var(--cream2);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .ingr-info strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--dark);
+      margin-bottom: .2rem;
+    }
+    .ingr-info p {
+      font-size: .8rem; line-height: 1.7; color: var(--muted);
+    }
+
+    /* ─── TESTIMONIALS ──────────────────────────────────────────────── */
+    #testimonials {
+      background: var(--dark);
+      text-align: center;
+    }
+    #testimonials .section-title { color: var(--cream); margin-bottom: 1rem; }
+    #testimonials .section-label { justify-content: center; }
+    #testimonials .section-label::before { display: none; }
+
+    .testi-sub {
+      font-size: .9rem; color: rgba(250,246,239,.45);
+      margin-bottom: 4rem;
+    }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .testi-card {
+      background: rgba(255,253,249,.04);
+      border: 1px solid rgba(184,135,58,.15);
+      padding: 2rem;
+      border-radius: 2px;
+      text-align: left;
+      transition: border-color .3s;
+    }
+    .testi-card:hover { border-color: var(--gold); }
+
+    .testi-stars {
+      color: var(--gold2);
+      font-size: .9rem;
+      letter-spacing: .1em;
+      margin-bottom: 1rem;
+    }
+    .testi-text {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-style: italic;
+      line-height: 1.7;
+      color: rgba(250,246,239,.75);
+      margin-bottom: 1.5rem;
+    }
+    .testi-author {
+      display: flex; align-items: center; gap: .9rem;
+    }
+    .testi-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(184,135,58,.3);
+    }
+    .testi-name {
+      font-size: .82rem; font-weight: 500;
+      color: var(--cream2); display: block;
+    }
+    .testi-role {
+      font-size: .7rem; color: rgba(250,246,239,.4);
+      letter-spacing: .08em; text-transform: uppercase;
+    }
+
+    /* ─── CTA SECTION ───────────────────────────────────────────────── */
+    #cta {
+      background: linear-gradient(135deg, var(--cream2) 0%, #EAD8BC 100%);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 4rem;
+      padding: 6rem 8vw;
+    }
+
+    .cta-content .section-title { margin-bottom: 1.2rem; }
+    .cta-content p {
+      font-size: .95rem; line-height: 1.9;
+      color: var(--muted); margin-bottom: 2rem;
+    }
+
+    .cta-benefits {
+      display: flex; flex-direction: column; gap: .8rem;
+      margin-bottom: 2.5rem;
+    }
+    .cta-benefit {
+      display: flex; align-items: center; gap: .8rem;
+      font-size: .85rem; color: var(--brown);
+    }
+    .cta-benefit-icon {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--white);
+      font-size: .7rem;
+      flex-shrink: 0;
+    }
+
+    .btn-wpp {
+      display: inline-flex; align-items: center; gap: .8rem;
+      background: #25D366;
+      color: #fff;
+      padding: 1rem 2.2rem;
+      font-family: var(--font-body);
+      font-size: .88rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      border: none; cursor: pointer;
+      border-radius: 3px;
+      text-decoration: none;
+      transition: background .3s, transform .2s, box-shadow .3s;
+      box-shadow: 0 4px 20px rgba(37,211,102,.35);
+    }
+    .btn-wpp:hover {
+      background: #1ebe5a;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 28px rgba(37,211,102,.45);
+    }
+    .btn-wpp svg { width: 22px; height: 22px; fill: white; flex-shrink: 0; }
+
+    .cta-note {
+      font-size: .73rem;
+      color: var(--muted);
+      margin-top: 1rem;
+      display: flex; align-items: center; gap: .4rem;
+    }
+    .cta-note::before { content: '🔒'; font-size: .8rem; }
+
+    .cta-visual { position: relative; }
+    .cta-visual img {
+      border-radius: 2px;
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      box-shadow: 24px 24px 0 var(--border);
+    }
+    .cta-price-pill {
+      position: absolute; bottom: -1.5rem; left: -1.5rem;
+      background: var(--dark);
+      color: var(--cream);
+      padding: 1.2rem 1.8rem;
+      border-radius: 2px;
+    }
+    .cta-price-pill .from { font-size: .65rem; letter-spacing: .12em; text-transform: uppercase; color: rgba(250,246,239,.5); }
+    .cta-price-pill .price {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      color: var(--gold2);
+      line-height: 1;
+    }
+    .cta-price-pill .installments { font-size: .72rem; color: rgba(250,246,239,.6); margin-top: .2rem; }
+
+    /* ─── FAQ ───────────────────────────────────────────────────────── */
+    #faq { background: var(--cream); max-width: 900px; margin: 0 auto; }
+
+    .faq-list { margin-top: 3rem; display: flex; flex-direction: column; gap: .6rem; }
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 2px; overflow: hidden;
+    }
+    .faq-q {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 1.5rem;
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      color: var(--dark);
+      user-select: none;
+      transition: background .2s;
+    }
+    .faq-q:hover { background: var(--cream2); }
+    .faq-icon { font-size: 1.2rem; color: var(--gold); transition: transform .3s; font-weight: 300; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-a {
+      max-height: 0; overflow: hidden;
+      transition: max-height .4s ease, padding .3s;
+      font-size: .88rem; line-height: 1.8; color: var(--muted);
+      padding: 0 1.5rem;
+    }
+    .faq-item.open .faq-a { max-height: 200px; padding: 0 1.5rem 1.2rem; }
+
+    /* ─── FOOTER ────────────────────────────────────────────────────── */
+    footer {
+      background: var(--dark);
+      padding: 4rem 8vw 2.5rem;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(184,135,58,.15);
+      margin-bottom: 2rem;
+    }
+
+    .footer-brand .logo { margin-bottom: 1rem; color: var(--cream); }
+    .footer-brand p { font-size: .82rem; line-height: 1.8; color: rgba(250,246,239,.4); }
+
+    .footer-col h4 {
+      font-size: .7rem; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.2rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .7rem; }
+    .footer-col li a {
+      font-size: .82rem; color: rgba(250,246,239,.45);
+      transition: color .25s;
+    }
+    .footer-col li a:hover { color: var(--gold2); }
+
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+    }
+    .footer-bottom p { font-size: .72rem; color: rgba(250,246,239,.3); }
+    .footer-socials { display: flex; gap: 1rem; }
+    .footer-socials a {
+      width: 34px; height: 34px;
+      border: 1px solid rgba(184,135,58,.25);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .85rem;
+      color: rgba(250,246,239,.45);
+      transition: border-color .25s, color .25s;
+    }
+    .footer-socials a:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ─── FLOATING WPP ──────────────────────────────────────────────── */
+    .wpp-float {
+      position: fixed; bottom: 2rem; right: 2rem;
+      z-index: 200;
+      width: 58px; height: 58px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 24px rgba(37,211,102,.5);
+      animation: pulse 2.5s ease infinite;
+      text-decoration: none;
+    }
+    .wpp-float svg { width: 28px; height: 28px; fill: white; }
+    .wpp-float-label {
+      position: absolute; right: 68px;
+      background: var(--dark);
+      color: var(--cream);
+      font-size: .7rem; letter-spacing: .08em;
+      padding: .4rem .8rem;
+      border-radius: 2px;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity .3s;
+      pointer-events: none;
+    }
+    .wpp-float:hover .wpp-float-label { opacity: 1; }
+
+    @keyframes pulse {
+      0%,100% { box-shadow: 0 6px 24px rgba(37,211,102,.5); }
+      50%      { box-shadow: 0 6px 36px rgba(37,211,102,.75), 0 0 0 8px rgba(37,211,102,.12); }
+    }
+
+    /* ─── ANIMATIONS ────────────────────────────────────────────────── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left { opacity: 0; transform: translateX(-30px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right { opacity: 0; transform: translateX(30px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* stagger children */
+    .stagger > * { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
+    .stagger.visible > *:nth-child(1) { opacity:1; transform:none; transition-delay:.0s; }
+    .stagger.visible > *:nth-child(2) { opacity:1; transform:none; transition-delay:.12s; }
+    .stagger.visible > *:nth-child(3) { opacity:1; transform:none; transition-delay:.24s; }
+    .stagger.visible > *:nth-child(4) { opacity:1; transform:none; transition-delay:.36s; }
+
+    /* ─── RESPONSIVE ────────────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      #hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { padding: 8rem 6vw 4rem; }
+      .hero-right { height: 480px; }
+
+      #about { grid-template-columns: 1fr; gap: 3rem; }
+      .about-img-wrap img { height: 400px; }
+
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+
+      .steps-grid { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+      .step-connector { display: none; }
+
+      #ingredients { grid-template-columns: 1fr; }
+      .ingr-visual { min-height: 300px; }
+      .ingr-visual::after { display: none; }
+      .ingr-content { padding: 3rem 6vw; }
+
+      .testi-grid { grid-template-columns: repeat(2, 1fr); }
+
+      #cta { grid-template-columns: 1fr; }
+      .cta-visual img { height: 360px; }
+
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    }
+
+    /* ─── BLOG ──────────────────────────────────────────────────────── */
+    #blog { background: var(--cream); }
+
+    .blog-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 3.5rem; gap: 2rem; flex-wrap: wrap;
+    }
+    .blog-header p {
+      font-size: .9rem; line-height: 1.8; color: var(--muted); max-width: 38ch;
+    }
+    .blog-link {
+      font-size: .78rem; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--gold); font-weight: 500;
+      display: inline-flex; align-items: center; gap: .4rem;
+      border-bottom: 1px solid rgba(184,135,58,.35);
+      padding-bottom: .15rem;
+      transition: gap .25s, color .25s;
+      white-space: nowrap;
+    }
+    .blog-link:hover { gap: .8rem; color: var(--brown); }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .blog-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+      transition: transform .35s, box-shadow .35s;
+      cursor: pointer;
+    }
+    .blog-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px rgba(59,42,20,.1);
+    }
+
+    /* destaque — primeiro card, maior */
+    .blog-card.featured { grid-row: span 1; }
+
+    .blog-card-img {
+      position: relative; overflow: hidden;
+    }
+    .blog-card.featured .blog-card-img { height: 300px; }
+    .blog-card:not(.featured) .blog-card-img { height: 200px; }
+
+    .blog-card-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .6s ease;
+    }
+    .blog-card:hover .blog-card-img img { transform: scale(1.05); }
+
+    .blog-tag {
+      position: absolute; top: 1rem; left: 1rem;
+      background: var(--gold);
+      color: var(--dark);
+      font-size: .58rem; font-weight: 600;
+      letter-spacing: .14em; text-transform: uppercase;
+      padding: .22rem .65rem; border-radius: 1px;
+    }
+
+    .blog-card-body { padding: 1.5rem; }
+
+    .blog-meta {
+      display: flex; align-items: center; gap: .7rem;
+      font-size: .68rem; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: .8rem;
+    }
+    .blog-meta .dot { color: var(--border); }
+
+    .blog-card-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 400;
+      color: var(--dark);
+      line-height: 1.3;
+      margin-bottom: .7rem;
+    }
+    .blog-card.featured .blog-card-title { font-size: 1.5rem; }
+
+    .blog-card-excerpt {
+      font-size: .82rem; line-height: 1.75;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .blog-card.featured .blog-card-excerpt { -webkit-line-clamp: 4; }
+
+    .blog-read-more {
+      font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--gold); font-weight: 500;
+      display: inline-flex; align-items: center; gap: .35rem;
+      transition: gap .25s;
+    }
+    .blog-card:hover .blog-read-more { gap: .7rem; }
+
+    /* ── MODAL DE ARTIGO ── */
+    .blog-modal-overlay {
+      position: fixed; inset: 0; z-index: 500;
+      background: rgba(28,18,8,.7);
+      backdrop-filter: blur(6px);
+      opacity: 0; pointer-events: none;
+      transition: opacity .35s;
+      display: flex; align-items: center; justify-content: center;
+      padding: 2rem;
+    }
+    .blog-modal-overlay.open { opacity: 1; pointer-events: all; }
+
+    .blog-modal {
+      background: var(--white);
+      border-radius: 3px;
+      max-width: 720px; width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      transform: translateY(20px);
+      transition: transform .35s;
+      position: relative;
+    }
+    .blog-modal-overlay.open .blog-modal { transform: translateY(0); }
+
+    .blog-modal-img {
+      width: 100%; height: 280px; object-fit: cover;
+    }
+
+    .blog-modal-content { padding: 2.5rem; }
+
+    .blog-modal-tag {
+      font-size: .65rem; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: .6rem; display: block;
+    }
+    .blog-modal-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 300;
+      line-height: 1.2;
+      color: var(--dark);
+      margin-bottom: .8rem;
+    }
+    .blog-modal-meta {
+      font-size: .72rem; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .blog-modal-body {
+      font-size: .92rem; line-height: 1.9;
+      color: var(--brown);
+    }
+    .blog-modal-body p { margin-bottom: 1.2rem; }
+    .blog-modal-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem; font-weight: 500;
+      color: var(--dark);
+      margin: 2rem 0 .7rem;
+    }
+    .blog-modal-body ul {
+      padding-left: 1.4rem; margin-bottom: 1.2rem;
+    }
+    .blog-modal-body ul li { margin-bottom: .5rem; }
+
+    .blog-modal-close {
+      position: sticky; top: 1rem;
+      float: right;
+      margin: 1rem 1rem 0 0;
+      width: 38px; height: 38px;
+      background: var(--dark);
+      color: var(--cream);
+      border: none; border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s;
+      z-index: 10;
+    }
+    .blog-modal-close:hover { background: var(--gold); }
+
+    .blog-modal-cta {
+      margin-top: 2.5rem;
+      padding: 1.5rem;
+      background: var(--cream2);
+      border-left: 3px solid var(--gold);
+      border-radius: 1px;
+    }
+    .blog-modal-cta p {
+      font-size: .85rem; color: var(--brown); margin-bottom: 1rem !important;
+    }
+
+    @media (max-width: 1024px) {
+      .blog-grid { grid-template-columns: 1fr 1fr; }
+      .blog-card.featured { grid-column: span 2; }
+    }
+    @media (max-width: 600px) {
+      .blog-grid { grid-template-columns: 1fr; }
+      .blog-card.featured { grid-column: span 1; }
+    }
+
+    /* ─── RESPONSIVE ────────────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      nav { display: none; }
+      nav.open {
+        display: flex; flex-direction: column;
+        position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+        background: var(--cream);
+        align-items: center; justify-content: center;
+        gap: 2.5rem; z-index: 99;
+      }
+      nav.open a { font-size: 1.1rem; }
+      .burger { display: flex; z-index: 100; }
+      header { padding: 1.2rem 5vw; }
+
+      .hero-badges { gap: 1.2rem; flex-wrap: wrap; }
+
+      .products-grid { grid-template-columns: 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: 1fr; }
+
+      .footer-top { grid-template-columns: 1fr; }
+
+      .section { padding: 5rem 6vw; }
+
+      #faq { padding: 5rem 6vw; }
+
+      .about-img-badge { width: 90px; height: 90px; top: -1rem; right: -1rem; }
+      .about-img-badge strong { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── HEADER ──────────────────────────────────────────────────────── -->
+  <header id="header">
+    <a href="#" class="logo">LUM<span>I</span>NE</a>
+    <nav id="nav">
+      <a href="#about">Sobre</a>
+      <a href="#products">Produtos</a>
+      <a href="#steps">Como Usar</a>
+      <a href="#testimonials">Resultados</a>
+      <a href="#blog">Blog</a>
+      <a href="https://wa.me/244951702823?text=Olá!%20Quero%20conhecer%20os%20produtos%20LUMINE." target="_blank" class="nav-cta">Comprar Agora</a>
+    </nav>
+    <div class="burger" id="burger" role="button" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <!-- ── HERO ────────────────────────────────────────────────────────── -->
+  <section id="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Skincare de Alta Performance</div>
+      <h1 class="hero-title">
+        Sua pele<br />
+        merece o<br />
+        <em>melhor ritual.</em>
+      </h1>
+      <p class="hero-sub">
+        Formulações premium desenvolvidas por dermatologistas. Ativos naturais com tecnologia de ponta para transformar sua pele em 21 dias — ou devolvemos seu dinheiro.
+      </p>
+      <div class="btn-group">
+        <a href="https://wa.me/244951702823?text=Olá!%20Quero%20começar%20meu%20ritual%20LUMINE." target="_blank" class="btn-primary">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.121 1.531 5.845L.057 23.776a.5.5 0 0 0 .612.612l5.868-1.48A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.844 0-3.577-.49-5.07-1.344l-.364-.213-3.762.95.966-3.685-.235-.38A9.96 9.96 0 0 1 2 12c0-5.514 4.486-10 10-10s10 4.486 10 10-4.486 10-10 10z"/></svg>
+          Quero Transformar Minha Pele
+        </a>
+        <a href="#products" class="btn-ghost">Ver Produtos</a>
+      </div>
+      <div class="hero-badges">
+        <div class="badge-item">
+          <div class="badge-num">21</div>
+          <div class="badge-label">dias para resultados</div>
+        </div>
+        <div class="badge-item">
+          <div class="badge-num">98%</div>
+          <div class="badge-label">clientes satisfeitas</div>
+        </div>
+        <div class="badge-item">
+          <div class="badge-num">100%</div>
+          <div class="badge-label">natural & dermatest</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=900&q=85&fit=crop&crop=center" alt="Ritual de skincare LUMINE" loading="eager" />
+      <div class="floating-tag">
+        <p>"Minha pele nunca esteve tão luminosa."</p>
+        <span>— Ana Paula, São Paulo</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MARQUEE ──────────────────────────────────────────────────────── -->
+  <div class="marquee-wrap" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Sem Parabenos</span><span class="dot">✦</span>
+      <span>Cruelty Free</span><span class="dot">✦</span>
+      <span>Vegano</span><span class="dot">✦</span>
+      <span>Aprovado por Dermatologistas</span><span class="dot">✦</span>
+      <span>Garantia 21 Dias</span><span class="dot">✦</span>
+      <span>Frete Grátis</span><span class="dot">✦</span>
+      <span>Ativos Brasileiros</span><span class="dot">✦</span>
+      <span>Sem Parabenos</span><span class="dot">✦</span>
+      <span>Cruelty Free</span><span class="dot">✦</span>
+      <span>Vegano</span><span class="dot">✦</span>
+      <span>Aprovado por Dermatologistas</span><span class="dot">✦</span>
+      <span>Garantia 21 Dias</span><span class="dot">✦</span>
+      <span>Frete Grátis</span><span class="dot">✦</span>
+      <span>Ativos Brasileiros</span><span class="dot">✦</span>
+    </div>
+  </div>
+
+  <!-- ── ABOUT ────────────────────────────────────────────────────────── -->
+  <section class="section" id="about">
+    <div class="about-img-wrap reveal-left">
+      <img src="https://images.unsplash.com/photo-1612817288484-6f916006741a?w=700&q=85&fit=crop" alt="Laboratório LUMINE" />
+      <div class="about-img-badge" aria-hidden="true">
+        <strong>21</strong>
+        <small>dias<br/>de resultado</small>
+      </div>
+    </div>
+    <div class="about-text reveal-right">
+      <div class="section-label">Nossa Filosofia</div>
+      <h2 class="section-title">
+        Ciência que<br/><em>respeita</em><br/>a natureza
+      </h2>
+      <p>A LUMINE nasceu da crença de que a beleza verdadeira vem de dentro — e é potencializada com os ativos certos. Cada produto é desenvolvido em parceria com dermatologistas e formulado com ingredientes sustentáveis do bioma brasileiro.</p>
+      <p>Nenhum compromisso com resultados foi deixado para trás. Cada textura, cada fragrância, cada embalagem carrega a nossa obsessão por excelência.</p>
+      <ul class="about-list stagger">
+        <li>Formulação desenvolvida com dermatologistas brasileiros líderes</li>
+        <li>Ativos de origem natural com certificação de pureza</li>
+        <li>Embalagens sustentáveis e refil disponível</li>
+        <li>Testado clinicamente: 98% de satisfação comprovada</li>
+        <li>Sem sulfatos, parabenos, fragrâncias artificiais ou silicones</li>
+      </ul>
+      <a href="https://wa.me/244951702823?text=Quero%20saber%20mais%20sobre%20a%20LUMINE." target="_blank" class="btn-ghost" style="margin-top:1rem">Fale com nossa especialista</a>
+    </div>
+  </section>
+
+  <!-- ── PRODUCTS ─────────────────────────────────────────────────────── -->
+  <section class="section" id="products">
+    <div class="products-header reveal">
+      <div>
+        <div class="section-label">Linha Exclusiva</div>
+        <h2 class="section-title">Nossos<br/><em>produtos</em></h2>
+      </div>
+      <p>Cada produto foi criado para uma etapa específica do seu ritual, trabalhando em sinergia para resultados visíveis e duradouros.</p>
+    </div>
+    <div class="products-grid stagger">
+
+      <!-- Card 1 -->
+      <div class="product-card">
+        <div class="product-card-img">
+          <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=600&q=80&fit=crop" alt="Sérum Iluminador" loading="lazy" />
+          <span class="product-badge">Mais Vendido</span>
+        </div>
+        <div class="product-card-body">
+          <h3 class="product-name">Sérum Iluminador</h3>
+          <p class="product-desc">Vitamina C estabilizada 15% com ácido ferúlico. Combate manchas, uniformiza o tom e devolve a luminosidade natural.</p>
+          <div class="product-footer">
+            <div class="product-price">
+              <small>A partir de</small>
+              R$ 189
+            </div>
+            <a href="https://wa.me/244951702823?text=Quero%20comprar%20o%20Sérum%20Iluminador%20LUMINE!" target="_blank" class="btn-card">
+              Pedir agora →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="product-card">
+        <div class="product-card-img">
+          <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=600&q=80&fit=crop" alt="Creme Firmador" loading="lazy" />
+          <span class="product-badge">Lançamento</span>
+        </div>
+        <div class="product-card-body">
+          <h3 class="product-name">Creme Firmador</h3>
+          <p class="product-desc">Retinol encapsulado + peptídeos de colágeno. Reduz linhas de expressão e devolve a firmeza da pele em 4 semanas.</p>
+          <div class="product-footer">
+            <div class="product-price">
+              <small>A partir de</small>
+              R$ 229
+            </div>
+            <a href="https://wa.me/244951702823?text=Quero%20comprar%20o%20Creme%20Firmador%20LUMINE!" target="_blank" class="btn-card">
+              Pedir agora →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="product-card">
+        <div class="product-card-img">
+          <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600&q=80&fit=crop" alt="Óleo Facial Noturno" loading="lazy" />
+          <span class="product-badge">Edição Limitada</span>
+        </div>
+        <div class="product-card-body">
+          <h3 class="product-name">Óleo Facial Noturno</h3>
+          <p class="product-desc">Blend de 8 óleos botânicos brasileiros. Regeneração profunda durante o sono, pele radiante ao acordar.</p>
+          <div class="product-footer">
+            <div class="product-price">
+              <small>A partir de</small>
+              R$ 169
+            </div>
+            <a href="https://wa.me/244951702823?text=Quero%20comprar%20o%20Óleo%20Facial%20Noturno%20LUMINE!" target="_blank" class="btn-card">
+              Pedir agora →
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── STEPS ────────────────────────────────────────────────────────── -->
+  <section class="section" id="steps">
+    <div class="reveal" style="text-align:center; margin-bottom:1rem">
+      <div class="section-label" style="justify-content:center">
+        <span>Ritual Completo</span>
+      </div>
+      <h2 class="section-title">Como usar<br/><em>seu ritual</em></h2>
+    </div>
+    <div class="steps-grid stagger">
+      <div class="step-item">
+        <div class="step-num">01</div>
+        <div class="step-icon">🧼</div>
+        <div class="step-title">Limpeza</div>
+        <p class="step-desc">Inicie com o gel de limpeza suave LUMINE para remover impurezas sem agredir a barreira cutânea.</p>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">02</div>
+        <div class="step-icon">💧</div>
+        <div class="step-title">Sérum</div>
+        <p class="step-desc">Aplique 2 a 3 gotas do Sérum Iluminador e massageie com movimentos ascendentes. Deixe absorver por 60 segundos.</p>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">03</div>
+        <div class="step-icon">✨</div>
+        <div class="step-title">Hidratação</div>
+        <p class="step-desc">Finalize com o Creme Firmador para selar os ativos e garantir hidratação profunda por até 24 horas.</p>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">04</div>
+        <div class="step-icon">🌙</div>
+        <div class="step-title">Noturno</div>
+        <p class="step-desc">À noite, adicione o Óleo Facial para potencializar a regeneração celular enquanto você descansa.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── INGREDIENTS ───────────────────────────────────────────────────── -->
+  <section id="ingredients">
+    <div class="ingr-visual">
+      <img src="https://images.unsplash.com/photo-1547496502-affa22e38d4a?w=700&q=80&fit=crop" alt="Ativos naturais LUMINE" loading="lazy" />
+    </div>
+    <div class="ingr-content reveal-right">
+      <div class="section-label">Nossos Ativos</div>
+      <h2 class="section-title">Ingredientes<br/>que <em>funcionam</em></h2>
+      <ul class="ingr-list">
+        <li>
+          <div class="ingr-icon">🌿</div>
+          <div class="ingr-info">
+            <strong>Babosa Orgânica Brasileira</strong>
+            <p>Ação calmante e regeneradora intensa. Hidratação de longa duração sem oleosidade.</p>
+          </div>
+        </li>
+        <li>
+          <div class="ingr-icon">🍊</div>
+          <div class="ingr-info">
+            <strong>Vitamina C 15% Estabilizada</strong>
+            <p>Antioxidante poderoso que uniformiza manchas, estimula colágeno e promove luminosidade.</p>
+          </div>
+        </li>
+        <li>
+          <div class="ingr-icon">🥑</div>
+          <div class="ingr-info">
+            <strong>Óleo de Buriti Amazônico</strong>
+            <p>Rico em beta-caroteno e ômega 9. Regeneração celular e proteção contra radicais livres.</p>
+          </div>
+        </li>
+        <li>
+          <div class="ingr-icon">⚗️</div>
+          <div class="ingr-info">
+            <strong>Retinol Encapsulado 0.3%</strong>
+            <p>Liberação lenta para eficácia sem irritação. Combate rugas, poros e textura irregular.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── TESTIMONIALS ──────────────────────────────────────────────────── -->
+  <section class="section" id="testimonials">
+    <div class="section-label">Resultados Reais</div>
+    <h2 class="section-title" style="color:var(--cream)">O que nossas<br/><em>clientes dizem</em></h2>
+    <p class="testi-sub">Mais de 4.000 clientes transformadas. Essas são algumas histórias reais.</p>
+    <div class="testi-grid stagger">
+
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Em 3 semanas minhas manchas clarearam visivelmente. Nunca me senti tão bem com minha pele. O sérum é simplesmente incrível."</p>
+        <div class="testi-author">
+          <img class="testi-avatar" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=80&h=80&fit=crop&crop=face" alt="Camila S." />
+          <div>
+            <span class="testi-name">Camila S.</span>
+            <span class="testi-role">São Paulo, SP</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Uso o creme firmador há 2 meses e as linhas de expressão diminuíram muito. Meu marido percebeu antes de mim!"</p>
+        <div class="testi-author">
+          <img class="testi-avatar" src="https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?w=80&h=80&fit=crop&crop=face" alt="Renata M." />
+          <div>
+            <span class="testi-name">Renata M.</span>
+            <span class="testi-role">Rio de Janeiro, RJ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Minha pele era muito sensível e eu desconfiava de tudo. Mas a LUMINE conquistou minha confiança logo na primeira semana."</p>
+        <div class="testi-author">
+          <img class="testi-avatar" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=80&h=80&fit=crop&crop=face" alt="Juliana R." />
+          <div>
+            <span class="testi-name">Juliana R.</span>
+            <span class="testi-role">Curitiba, PR</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── CTA ──────────────────────────────────────────────────────────── -->
+  <section id="cta">
+    <div class="cta-content reveal-left">
+      <div class="section-label">Comece Hoje</div>
+      <h2 class="section-title">
+        Pronta para<br/><em>transformar</em><br/>sua pele?
+      </h2>
+      <p>Entre em contato agora pelo WhatsApp e nossa especialista vai montar o ritual ideal para o seu tipo de pele, com desconto exclusivo para novas clientes.</p>
+      <div class="cta-benefits">
+        <div class="cta-benefit">
+          <div class="cta-benefit-icon">✓</div>
+          Atendimento personalizado com especialista
+        </div>
+        <div class="cta-benefit">
+          <div class="cta-benefit-icon">✓</div>
+          Frete grátis para todo o Brasil
+        </div>
+        <div class="cta-benefit">
+          <div class="cta-benefit-icon">✓</div>
+          Garantia de 21 dias ou reembolso total
+        </div>
+        <div class="cta-benefit">
+          <div class="cta-benefit-icon">✓</div>
+          Kit com 10% OFF para novas clientes
+        </div>
+      </div>
+      <a href="https://wa.me/244951702823?text=Olá!%20Quero%20montar%20meu%20ritual%20LUMINE%20personalizado." target="_blank" class="btn-wpp">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.121 1.531 5.845L.057 23.776a.5.5 0 0 0 .612.612l5.868-1.48A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.844 0-3.577-.49-5.07-1.344l-.364-.213-3.762.95.966-3.685-.235-.38A9.96 9.96 0 0 1 2 12c0-5.514 4.486-10 10-10s10 4.486 10 10-4.486 10-10 10z"/></svg>
+        Falar com Especialista no WhatsApp
+      </a>
+      <p class="cta-note">Seus dados são protegidos. Sem spam, apenas atendimento humano.</p>
+    </div>
+    <div class="cta-visual reveal-right">
+      <img src="https://images.unsplash.com/photo-1522338242992-e1a54906a8da?w=700&q=80&fit=crop" alt="Resultado LUMINE skincare" loading="lazy" />
+      <div class="cta-price-pill">
+        <div class="from">Kit completo a partir de</div>
+        <div class="price">R$ 399</div>
+        <div class="installments">em até 12x sem juros</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── BLOG ─────────────────────────────────────────────────────────── -->
+  <section class="section" id="blog">
+    <div class="blog-header reveal">
+      <div>
+        <div class="section-label">Blog LUMINE</div>
+        <h2 class="section-title">Beleza &amp;<br/><em>conhecimento</em></h2>
+      </div>
+      <div style="text-align:right">
+        <p>Dicas, rituais e ciência da pele para você se cuidar cada vez melhor.</p>
+        <a href="#blog" class="blog-link" style="margin-top:.8rem;display:inline-flex">Ver todos os artigos →</a>
+      </div>
+    </div>
+
+    <div class="blog-grid stagger">
+
+      <!-- Artigo destaque -->
+      <article class="blog-card featured" onclick="openModal('post1')">
+        <div class="blog-card-img">
+          <!-- Substitua pelo caminho da sua imagem: src="imagens/blog-1.jpg" -->
+          <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=800&q=80&fit=crop" alt="Rotina de skincare noturna" loading="lazy" />
+          <span class="blog-tag">Em destaque</span>
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-meta">
+            <span>Skincare</span><span class="dot">·</span><span>6 min de leitura</span><span class="dot">·</span><span>10 Jun 2024</span>
+          </div>
+          <h3 class="blog-card-title">Por que a rotina noturna é mais importante do que a manhã?</h3>
+          <p class="blog-card-excerpt">Durante o sono, a pele entra em modo de regeneração intensa. Entenda como aproveitar essa janela de ouro para potencializar seus ativos e acordar com a pele radiante todos os dias.</p>
+          <span class="blog-read-more">Ler artigo →</span>
+        </div>
+      </article>
+
+      <!-- Artigo 2 -->
+      <article class="blog-card" onclick="openModal('post2')">
+        <div class="blog-card-img">
+          <!-- Substitua: src="imagens/blog-2.jpg" -->
+          <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=500&q=80&fit=crop" alt="Vitamina C na pele" loading="lazy" />
+          <span class="blog-tag">Ativos</span>
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-meta">
+            <span>Ingredientes</span><span class="dot">·</span><span>4 min</span>
+          </div>
+          <h3 class="blog-card-title">Vitamina C: o ativo que toda pele precisa</h3>
+          <p class="blog-card-excerpt">Da estabilização à concentração ideal — tudo que você precisa saber antes de usar vitamina C na sua rotina.</p>
+          <span class="blog-read-more">Ler artigo →</span>
+        </div>
+      </article>
+
+      <!-- Artigo 3 -->
+      <article class="blog-card" onclick="openModal('post3')">
+        <div class="blog-card-img">
+          <!-- Substitua: src="imagens/blog-3.jpg" -->
+          <img src="https://images.unsplash.com/photo-1552693673-1bf958298935?w=500&q=80&fit=crop" alt="Hidratação da pele" loading="lazy" />
+          <span class="blog-tag">Ritual</span>
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-meta">
+            <span>Cuidados</span><span class="dot">·</span><span>3 min</span>
+          </div>
+          <h3 class="blog-card-title">Como montar uma rotina de skincare do zero</h3>
+          <p class="blog-card-excerpt">Iniciante no mundo da skincare? Este guia simples mostra como começar sem errar na ordem e nos produtos certos.</p>
+          <span class="blog-read-more">Ler artigo →</span>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ── MODAL ARTIGOS ─────────────────────────────────────────────────── -->
+  <div class="blog-modal-overlay" id="blogModalOverlay" onclick="handleOverlayClick(event)">
+    <div class="blog-modal" id="blogModal">
+      <button class="blog-modal-close" onclick="closeModal()" aria-label="Fechar">✕</button>
+      <img id="modalImg" src="" alt="" class="blog-modal-img" />
+      <div class="blog-modal-content">
+        <span id="modalTag" class="blog-modal-tag"></span>
+        <h2 id="modalTitle" class="blog-modal-title"></h2>
+        <div id="modalMeta" class="blog-modal-meta"></div>
+        <div id="modalBody" class="blog-modal-body"></div>
+        <div class="blog-modal-cta">
+          <p><strong>Quer transformar sua pele com os produtos certos?</strong> Nossa especialista vai montar o ritual ideal para você, de graça.</p>
+          <a href="https://wa.me/244951702823?text=Li%20o%20blog%20LUMINE%20e%20quero%20uma%20consultoria%20gratuita!" target="_blank" class="btn-wpp" style="font-size:.8rem;padding:.8rem 1.6rem;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width:18px;height:18px;fill:white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.121 1.531 5.845L.057 23.776a.5.5 0 0 0 .612.612l5.868-1.48A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.844 0-3.577-.49-5.07-1.344l-.364-.213-3.762.95.966-3.685-.235-.38A9.96 9.96 0 0 1 2 12c0-5.514 4.486-10 10-10s10 4.486 10 10-4.486 10-10 10z"/></svg>
+            Quero minha consultoria grátis
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FAQ ──────────────────────────────────────────────────────────── -->
+  <section class="section" id="faq">
+    <div style="text-align:center" class="reveal">
+      <div class="section-label" style="justify-content:center"><span>Dúvidas</span></div>
+      <h2 class="section-title">Perguntas<br/><em>frequentes</em></h2>
+    </div>
+    <ul class="faq-list">
+      <li class="faq-item">
+        <div class="faq-q">Qual é o prazo de entrega?<span class="faq-icon">+</span></div>
+        <div class="faq-a">Entregamos para todo o Brasil em até 5 dias úteis via SEDEX. Frete grátis para compras acima de R$ 200. Pedidos feitos até às 14h são despachados no mesmo dia.</div>
+      </li>
+      <li class="faq-item">
+        <div class="faq-q">Os produtos são indicados para pele sensível?<span class="faq-icon">+</span></div>
+        <div class="faq-a">Sim! Todos os produtos LUMINE foram testados dermatologicamente e aprovados para peles sensíveis. Nossa formulação é livre de fragrâncias, corantes artificiais e alérgenos comuns.</div>
+      </li>
+      <li class="faq-item">
+        <div class="faq-q">Como funciona a garantia de 21 dias?<span class="faq-icon">+</span></div>
+        <div class="faq-a">Se você usar nossos produtos por 21 dias seguidos e não ver resultados, basta entrar em contato pelo WhatsApp. Fazemos o reembolso completo, sem burocracia e sem perguntas.</div>
+      </li>
+      <li class="faq-item">
+        <div class="faq-q">Posso usar os produtos grávida ou amamentando?<span class="faq-icon">+</span></div>
+        <div class="faq-a">Recomendamos sempre consultar seu médico antes de iniciar qualquer rotina de skincare durante a gravidez. O Sérum Iluminador e o Óleo Noturno são geralmente bem tolerados, mas o Creme Firmador com retinol deve ser evitado durante esse período.</div>
+      </li>
+      <li class="faq-item">
+        <div class="faq-q">Os produtos são veganos e cruelty-free?<span class="faq-icon">+</span></div>
+        <div class="faq-a">Sim, 100%. Nenhum produto LUMINE é testado em animais e toda a linha é vegana, sem nenhum ingrediente de origem animal.</div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ── FOOTER ────────────────────────────────────────────────────────── -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo" style="color:var(--cream)">LUM<span>I</span>NE</div>
+        <p>Ritual de beleza premium desenvolvido com ciência e respeito pela natureza. Porque você merece o melhor para a sua pele.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Produtos</h4>
+        <ul>
+          <li><a href="#">Sérum Iluminador</a></li>
+          <li><a href="#">Creme Firmador</a></li>
+          <li><a href="#">Óleo Noturno</a></li>
+          <li><a href="#">Kit Iniciante</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="#">Sobre Nós</a></li>
+          <li><a href="#">Ingredientes</a></li>
+          <li><a href="#">Sustentabilidade</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Atendimento</h4>
+        <ul>
+          <li><a href="https://wa.me/244951702823" target="_blank">WhatsApp</a></li>
+          <li><a href="#">Política de Devolução</a></li>
+          <li><a href="#">Rastrear Pedido</a></li>
+          <li><a href="#">Fale Conosco</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 LUMINE Skincare. Todos os direitos reservados.</p>
+      <div class="footer-socials">
+        <a href="#" aria-label="Instagram">📸</a>
+        <a href="#" aria-label="TikTok">🎵</a>
+        <a href="https://wa.me/244951702823" target="_blank" aria-label="WhatsApp">💬</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── FLOATING WPP BUTTON ───────────────────────────────────────────── -->
+  <a href="https://wa.me/244951702823?text=Olá!%20Vim%20pelo%20site%20LUMINE%20e%20quero%20mais%20informações." target="_blank" class="wpp-float" aria-label="WhatsApp">
+    <span class="wpp-float-label">Falar no WhatsApp</span>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.121 1.531 5.845L.057 23.776a.5.5 0 0 0 .612.612l5.868-1.48A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.844 0-3.577-.49-5.07-1.344l-.364-.213-3.762.95.966-3.685-.235-.38A9.96 9.96 0 0 1 2 12c0-5.514 4.486-10 10-10s10 4.486 10 10-4.486 10-10 10z"/></svg>
+  </a>
+
+  <!-- ── SCRIPTS ────────────────────────────────────────────────────────── -->
+  <script>
+    // ── Header scroll ──
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ── Mobile nav ──
+    const burger = document.getElementById('burger');
+    const nav = document.getElementById('nav');
+    let navOpen = false;
+    burger.addEventListener('click', () => {
+      navOpen = !navOpen;
+      nav.classList.toggle('open', navOpen);
+      burger.children[0].style.transform = navOpen ? 'rotate(45deg) translate(5px, 5px)' : '';
+      burger.children[1].style.opacity  = navOpen ? '0' : '1';
+      burger.children[2].style.transform = navOpen ? 'rotate(-45deg) translate(5px, -5px)' : '';
+    });
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      navOpen = false;
+      nav.classList.remove('open');
+      burger.children[0].style.transform = '';
+      burger.children[1].style.opacity = '1';
+      burger.children[2].style.transform = '';
+    }));
+
+    // ── Scroll reveal ──
+    const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .stagger');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => observer.observe(el));
+
+    // ── FAQ accordion ──
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        const item = q.closest('.faq-item');
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+    // ── Blog modal data ──
+    const posts = {
+      post1: {
+        img: 'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=800&q=80&fit=crop',
+        tag: 'Skincare · Em destaque',
+        title: 'Por que a rotina noturna é mais importante do que a manhã?',
+        meta: 'Por Equipe LUMINE · 10 de Junho de 2024 · 6 min de leitura',
+        body: `
+          <p>A maioria das pessoas investe todos os seus melhores produtos na rotina matinal — protetor solar, sérum, hidratante. Mas a ciência dermatológica mostra que é durante a noite que a pele realmente trabalha.</p>
+          <h3>A janela de regeneração celular</h3>
+          <p>Entre as 23h e as 4h, o corpo libera altos níveis de hormônio do crescimento, que estimulam a renovação celular. Nesse período, a pele absorve ativos com até <strong>40% mais eficiência</strong> do que durante o dia.</p>
+          <p>Outro fator crucial: à noite não há exposição solar, então ingredientes fotossensíveis como o retinol e alguns ácidos podem ser usados sem o risco de fotodegradação ou irritação por luz UV.</p>
+          <h3>O que usar à noite</h3>
+          <ul>
+            <li><strong>Retinol ou retinoides:</strong> estimulam colágeno e aceleram a renovação celular</li>
+            <li><strong>Ácidos exfoliantes (AHA/BHA):</strong> removem células mortas e preparam a pele para absorção</li>
+            <li><strong>Óleos faciais nutritivos:</strong> reforçam a barreira cutânea e previnem perda de água transepidermal</li>
+            <li><strong>Peptídeos:</strong> sinalizam ao organismo para produzir mais colágeno durante o sono</li>
+          </ul>
+          <h3>A ordem certa importa</h3>
+          <p>Sempre aplique do produto mais leve para o mais pesado: tônico → sérum → creme → óleo. Isso garante que cada ativo penetre sem ser bloqueado pela camada seguinte.</p>
+          <p>A rotina noturna LUMINE foi desenvolvida exatamente para respeitar essa lógica — e os resultados visíveis em 21 dias são a prova disso.</p>
+        `
+      },
+      post2: {
+        img: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800&q=80&fit=crop',
+        tag: 'Ingredientes · Ativos',
+        title: 'Vitamina C: o ativo que toda pele precisa',
+        meta: 'Por Dra. Fernanda Costa · 5 de Junho de 2024 · 4 min de leitura',
+        body: `
+          <p>A Vitamina C é um dos ingredientes mais pesquisados e comprovados da dermatologia moderna. Mas nem toda vitamina C é igual — e a diferença entre uma formulação eficaz e uma que não funciona pode estar em detalhes que você nunca imaginou.</p>
+          <h3>Formas estabilizadas vs. instáveis</h3>
+          <p>O ácido L-ascórbico puro é a forma mais potente de vitamina C, mas também a mais instável — oxida facilmente com luz e ar, tornando-se ineficaz. Por isso, o Sérum Iluminador LUMINE utiliza uma versão microencapsulada e estabilizada, que preserva 98% da potência até a aplicação na pele.</p>
+          <h3>O que a Vitamina C faz de fato</h3>
+          <ul>
+            <li>Inibe a produção de melanina, clareando manchas e uniformizando o tom</li>
+            <li>Estimula a síntese de colágeno, reduzindo flacidez</li>
+            <li>Neutraliza radicais livres causados por poluição e UV</li>
+            <li>Aumenta a eficácia do protetor solar quando usada antes dele</li>
+          </ul>
+          <h3>Concentração ideal</h3>
+          <p>Estudos clínicos apontam que entre 10% e 20% é a faixa de maior eficácia. O Sérum LUMINE usa 15% — concentração validada para resultados sem irritação, mesmo para peles sensíveis.</p>
+        `
+      },
+      post3: {
+        img: 'https://images.unsplash.com/photo-1552693673-1bf958298935?w=800&q=80&fit=crop',
+        tag: 'Ritual · Iniciantes',
+        title: 'Como montar uma rotina de skincare do zero',
+        meta: 'Por Equipe LUMINE · 1 de Junho de 2024 · 3 min de leitura',
+        body: `
+          <p>Se você está chegando agora no mundo da skincare, a quantidade de produtos e termos pode parecer assustadora. A boa notícia? Uma rotina eficaz não precisa ser complicada. Veja como começar.</p>
+          <h3>O básico insubstituível</h3>
+          <ul>
+            <li><strong>Limpeza:</strong> remova impurezas e excesso de oleosidade sem agredir a pele</li>
+            <li><strong>Hidratação:</strong> reponha água e crie barreira protetora</li>
+            <li><strong>Proteção solar:</strong> o passo mais importante da rotina matinal, sempre</li>
+          </ul>
+          <h3>Quando adicionar ativos?</h3>
+          <p>Só acrescente séruns e tratamentos depois de 2 a 4 semanas com o básico funcionando bem. Isso permite que sua pele se adapte e você consiga identificar o que funciona para você.</p>
+          <h3>Erros comuns de quem está começando</h3>
+          <ul>
+            <li>Usar muitos produtos ao mesmo tempo — menos é mais no início</li>
+            <li>Pular o protetor solar achando que não vai pegar sol</li>
+            <li>Trocar de produtos antes de dar tempo de ver resultado (mínimo 4 semanas)</li>
+            <li>Usar a mesma rotina de dia e de noite — elas têm propósitos diferentes</li>
+          </ul>
+          <p>Dúvidas sobre qual produto é certo para o seu tipo de pele? Nossa especialista faz uma análise gratuita pelo WhatsApp!</p>
+        `
+      }
+    };
+
+    function openModal(id) {
+      const p = posts[id];
+      document.getElementById('modalImg').src = p.img;
+      document.getElementById('modalImg').alt = p.title;
+      document.getElementById('modalTag').textContent = p.tag;
+      document.getElementById('modalTitle').textContent = p.title;
+      document.getElementById('modalMeta').textContent = p.meta;
+      document.getElementById('modalBody').innerHTML = p.body;
+      const overlay = document.getElementById('blogModalOverlay');
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      overlay.querySelector('.blog-modal').scrollTop = 0;
+    }
+
+    function closeModal() {
+      document.getElementById('blogModalOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function handleOverlayClick(e) {
+      if (e.target === document.getElementById('blogModalOverlay')) closeModal();
+    }
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  </script>
+</body>
+</html>
